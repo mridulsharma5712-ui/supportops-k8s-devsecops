@@ -1,0 +1,15 @@
+# OS & Editor files
+.DS_Store
+*.log
+*.tmp
+.vscode/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# Local backup or local-only env files
+*.bak
+.env

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupportOps | IT Support & Incident Operations Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dark Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#FB923C"/>
+            <path d="M9 17L14 22L23 11" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SupportOps</h1>
+          <span>K8s Production Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          Dashboard Overview
+        </button>
+
+        <button class="nav-item" data-view="tickets">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Incident Queue
+        </button>
+
+        <button class="nav-item" data-view="analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          SLA & Analytics
+        </button>
+
+        <button class="nav-item" data-view="nodes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="6" rx="1"/><rect x="2" y="15" width="20" height="6" rx="1"/>
+            <line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+          </svg>
+          Cluster & Services
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cluster-badge">
+          <span class="pulse-dot"></span>
+          <div>
+            <strong>Minikube Cluster</strong>
+            <small>Namespace: support-ops</small>
+          </div>
+        </div>
+        <div class="version-pill">Release: <strong>v1.0.0</strong></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace (Peach + White Theme) -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">IT Support Operations Center</h2>
+          <p class="subtitle">Real-time ticket triage, SLA metrics & containerized service monitoring</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn-primary" id="openModalBtn">+ Raise New Ticket</button>
+          <div class="admin-profile">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' rx='20' fill='%230F172A'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='%23FDBA74' font-family='Arial' font-weight='bold' font-size='15'>MS</text></svg>" alt="Mridul Sharma Avatar" />
+            <div>
+              <strong>Mridul Sharma</strong>
+              <small>DevOps & SRE Lead</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- KPI Statistics Row -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>Total Active Tickets</span>
+            <span class="kpi-icon peach-bg">🎫</span>
+          </div>
+          <h3 id="statTotal">0</h3>
+          <p class="kpi-trend positive">▲ 99.4% SLA Compliance</p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>Critical Incidents</span>
+            <span class="kpi-icon red-bg">🔥</span>
+          </div>
+          <h3 id="statCritical">0</h3>
+          <p class="kpi-trend danger">Immediate Response (&lt;15m)</p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>In Progress</span>
+            <span class="kpi-icon amber-bg">⚙️</span>
+          </div>
+          <h3 id="statProgress">0</h3>
+          <p class="kpi-trend neutral">Assigned to L2 Engineers</p>
+        </div>
+
+        <div class="kpi-card dark-accent-card">
+          <div class="kpi-top">
+            <span>Resolved Today</span>
+            <span class="kpi-icon dark-icon">✅</span>
+          </div>
+          <h3 id="statResolved">0</h3>
+          <p class="kpi-trend peach-text">Avg Resolution: 28 mins</p>
+        </div>
+      </section>
+
+      <!-- Charts Section (Pie Chart + Bar Graph) -->
+      <section class="charts-grid" id="analyticsSection">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3>Tickets by Priority (Donut Chart)</h3>
+              <p>Live distribution across severity tiers</p>
+            </div>
+            <span class="dark-tag">Live Metrics</span>
+          </div>
+          <div class="pie-wrapper">
+            <canvas id="priorityPieChart" width="220" height="220"></canvas>
+            <div class="pie-legend" id="pieLegend"></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3>Weekly Incident Resolution Trend</h3>
+              <p>Incoming vs Resolved tickets (Mon – Sun)</p>
+            </div>
+            <span class="peach-tag">7-Day Window</span>
+          </div>
+          <canvas id="weeklyBarChart" width="480" height="220"></canvas>
+        </div>
+      </section>
+
+      <!-- Search, Filter & Ticket Cards Section -->
+      <section class="panel-card" id="ticketsSection">
+        <div class="filter-bar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search ticket ID, server, issue, or engineer..." />
+          </div>
+
+          <div class="filter-controls">
+            <select id="priorityFilter">
+              <option value="ALL">Priority: All</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <select id="statusFilter">
+              <option value="ALL">Status: All</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+
+            <button class="btn-secondary" id="resetFiltersBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="tickets-grid" id="ticketsContainer"></div>
+      </section>
+
+      <!-- Cluster Infrastructure Cards -->
+      <section class="panel-card" id="nodesSection">
+        <div class="panel-header">
+          <div>
+            <h3>Kubernetes Pod & Service Health</h3>
+            <p>Containerized frontend nodes serving SupportOps traffic</p>
+          </div>
+          <span class="dark-tag">RHEL 9.7 • Minikube</span>
+        </div>
+        <div class="infra-grid">
+          <div class="infra-item">
+            <div class="infra-head">
+              <strong>Nginx Web Container</strong>
+              <span class="status-pill resolved">Healthy</span>
+            </div>
+            <p>Image: <code>supportops-web:v1</code> • Alpine Linux hardened</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 32%;"></div></div>
+            <small>CPU Usage: 32m / 250m • Memory: 28Mi / 256Mi</small>
+          </div>
+          <div class="infra-item">
+            <div class="infra-head">
+              <strong>NodePort Load Balancer</strong>
+              <span class="status-pill progress">Active</span>
+            </div>
+            <p>Service: <code>supportops-service</code> • Port 80 → 30080</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+            <small>Routing Mode: Round-Robin across active ReplicaSet</small>
+          </div>
+          <div class="infra-item">
+            <div class="infra-head">
+              <strong>Trivy Security Gate</strong>
+              <span class="status-pill resolved">Verified</span>
+            </div>
+            <p>Scan Policy: <code>HIGH, CRITICAL</code> • 0 Exploits Found</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+            <small>Last Audit: Passed prior to cluster deployment</small>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create New Ticket Modal (Input Form) -->
+  <div class="modal-backdrop" id="ticketModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Raise New IT Support Ticket</h3>
+        <button class="close-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="newTicketForm">
+        <label>Incident Title
+          <input type="text" id="ticketTitle" required placeholder="e.g., Kubernetes Pod CrashLoopBackOff on Auth Node" />
+        </label>
+        <div class="form-row">
+          <label>Category
+            <select id="ticketCategory">
+              <option value="Infrastructure">Infrastructure</option>
+              <option value="Network & DNS">Network & DNS</option>
+              <option value="Security & IAM">Security & IAM</option>
+              <option value="Database">Database</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="ticketPriority">
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+        </div>
+        <label>Assigned Engineer
+          <input type="text" id="ticketAssignee" required placeholder="e.g., Mridul Sharma" />
+        </label>
+        <label>Description
+          <textarea id="ticketDesc" rows="3" required placeholder="Describe symptoms, affected host, or error logs..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Submit Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+  <script src="script.js"></script>
+</body>
+</html>

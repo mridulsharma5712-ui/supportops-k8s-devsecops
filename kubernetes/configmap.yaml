@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: supportops-config
+  namespace: supportops-prod
+data:
+  APP_ENV: "production"
+  APP_VERSION: "v1.0"
+  SUPPORT_SLA_TARGET: "99.9%"
+  OPS_TEAM_EMAIL: "noc-support@supportops.local"
