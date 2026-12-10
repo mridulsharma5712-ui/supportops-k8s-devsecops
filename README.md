@@ -38,8 +38,6 @@ Modern cloud-native deployments require more than just running a container—the
 
 ## 🏗️ End-to-End DevSecOps Architecture
 
-## 🏗️ End-to-End DevSecOps Architecture
-
 ```mermaid
 flowchart TD
     Dev["🖥️ Developer Workstation<br/>(RHEL 9.7 on VirtualBox)<br/>Git Tags: v1.0.0 → v2.0.0"]
