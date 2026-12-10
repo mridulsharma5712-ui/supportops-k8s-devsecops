@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
         - name: supportops-container
-          image: supportops-web:v1
+          image: supportops-web:v2
           imagePullPolicy: Never
           ports:
             - containerPort: 80

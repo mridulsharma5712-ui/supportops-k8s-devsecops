@@ -33,7 +33,7 @@ body {
 /* Dark Sidebar */
 .sidebar {
   width: 265px;
-  background: var(--dark-navy);
+  background: #064e3b;
   color: #f8fafc;
   padding: 24px 18px;
   display: flex;
