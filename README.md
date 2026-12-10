@@ -124,26 +124,28 @@ Hardened Container Build: Builds the supportops-web:ci Docker image using Docker
 Trivy Container Image Vulnerability Scan: Scans OS packages and layers inside the built image (severity: 'HIGH,CRITICAL', exit-code: '1'), blocking vulnerable images from passing CI.
 
 
-📂 Repository Structure
-Plaintext
+## 📁 Repository Structure
+
+```text
 supportops-k8s-devsecops/
 ├── .github/
 │   └── workflows/
-│       └── devsecops.yml          # Automated Trivy config + image CI/CD pipeline
+│       └── devsecops.yml        # Automated Trivy config + image CI/CD pipeline
 ├── kubernetes/
-│   ├── configmap.yaml             # Externalized application environment configuration
-│   ├── deployment.yaml            # ReplicaSet, resource limits & RollingUpdate strategy
-│   ├── namespace.yaml             # Isolated 'supportops-prod' namespace definition
-│   ├── resourcequota.yaml         # Namespace-level CPU, memory & object quotas
-│   ├── secret.yaml                # Base64-encoded runtime secrets for SupportOps pods
-│   └── service.yaml               # NodePort service exposing the SupportOps UI
-├── screenshots/                   # Visual proof gallery (Trivy, UI, K8s rollout & CI/CD)
-├── .gitignore                     # Excludes local backup directories, logs & temp artifacts
-├── Dockerfile                     # Hardened non-root Nginx image with HEALTHCHECK
-├── index.html                     # SupportOps IT Operations Dashboard markup
-├── script.js                      # Incident metrics, ticket filtering & interactive UI logic
-├── style.css                      # Deep Teal (v2.0.0) responsive dashboard styling
-└── README.md                      # Project architecture, security audit & deployment guide
+│   ├── configmap.yaml           # Externalized application environment configuration
+│   ├── deployment.yaml          # ReplicaSet, resource limits & RollingUpdate strategy
+│   ├── namespace.yaml           # Isolated 'supportops-prod' namespace definition
+│   ├── resourcequota.yaml       # Namespace-level CPU, memory & object quotas
+│   ├── secret.yaml              # Base64-encoded runtime secrets for SupportOps pods
+│   └── service.yaml             # NodePort service exposing the SupportOps UI
+├── screenshots/                 # Visual proof gallery (Trivy, UI, K8s rollout & CI/CD)
+├── .gitignore                   # Excludes local backup directories, logs & temp artifacts
+├── Dockerfile                   # Hardened non-root Nginx image with HEALTHCHECK
+├── index.html                   # SupportOps IT Operations Dashboard markup
+├── script.js                    # Incident metrics, ticket filtering & interactive UI logic
+├── style.css                    # Deep Teal (v2.0.0) responsive dashboard styling
+└── README.md                    # Project architecture, security audit & deployment guide
+```
 
 🚀 Quick Start (Local Minikube Deployment)
 Bash
