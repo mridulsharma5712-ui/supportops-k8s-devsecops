@@ -38,30 +38,21 @@ Modern cloud-native deployments require more than just running a container—the
 
 ## 🏗️ End-to-End DevSecOps Architecture
 
-┌───────────────────────────┐       ┌───────────────────────────────┐
-│  Developer Workstation    │──────▶│      GitHub Repository        │
-│  (RHEL 9.7 on VirtualBox) │  push │   supportops-k8s-devsecops    │
-│  • Git Tags: v1.0.0 → v2  │       │   • Dockerfile & K8s YAML     │
-└─────────────┬─────────────┘       └───────────────┬───────────────┘
-              │                                     │ triggers
-              │ local deploy                        ▼
-              │ (`minikube docker-env`   ┌──────────────────────────┐
-              │  & `kubectl apply`)      │ GitHub Actions CI/CD Gate│
-              │                          │ (.github/workflows/)     │
-              ▼                          │ 1. Trivy Config/IaC Scan │
-┌───────────────────────────┐            │ 2. Hardened Docker Build │
-│ Minikube Cluster (RHEL 9) │            │ 3. Trivy Image CVE Scan  │
-│ Namespace: supportops-prod│            └──────────────────────────┘
-│ • ConfigMap & Secret      │                 (Gate: 0 HIGH/CRITICAL)
-│ • ResourceQuota           │
-│ • RollingUpdate & Undo    │
-└─────────────┬─────────────┘
-              │ exposes NodePort
-              ▼
-┌───────────────────────────┐
-│   Browser / End User      │
-│   Deep Teal UI (v2.0.0)   │
-└───────────────────────────┘
+## 🏗️ End-to-End DevSecOps Architecture
+
+```mermaid
+flowchart TD
+    Dev["🖥️ Developer Workstation<br/>(RHEL 9.7 on VirtualBox)<br/>Git Tags: v1.0.0 → v2.0.0"]
+    Repo["📦 GitHub Repository<br/>supportops-k8s-devsecops<br/>(Dockerfile & K8s Manifests)"]
+    CI["⚙️ GitHub Actions CI/CD Gate<br/>(.github/workflows/devsecops.yml)<br/>1. Trivy Config/IaC Scan<br/>2. Hardened Docker Build<br/>3. Trivy Image CVE Scan"]
+    K8s["☸️ Minikube Cluster (RHEL 9.7)<br/>Namespace: supportops-prod<br/>• ConfigMap, Secret & ResourceQuota<br/>• RollingUpdate & Instant Rollback"]
+    User["🌐 Browser / End User<br/>Deep Teal UI (v2.0.0)"]
+
+    Dev -->|"git push (main & tags)"| Repo
+    Repo -->|"triggers pipeline"| CI
+    Dev -->|"minikube docker-env & kubectl apply"| K8s
+    K8s -->|"exposes NodePort"| User
+```
 
 ## 🧰 Tech Stack
 
