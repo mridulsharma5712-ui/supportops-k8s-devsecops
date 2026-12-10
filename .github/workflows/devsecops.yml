@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Trivy Dockerfile & K8s Config Scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.29.0
         with:
           scan-type: 'config'
           scan-ref: '.'
@@ -27,7 +27,7 @@ jobs:
         run: docker build -t supportops-web:v2 .
 
       - name: Trivy Container Image Vulnerability Scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.29.0
         with:
           image-ref: 'supportops-web:v2'
           format: 'table'
