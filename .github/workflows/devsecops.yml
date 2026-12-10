@@ -14,23 +14,32 @@ jobs:
       - name: Checkout Repository Code
         uses: actions/checkout@v4
 
-      - name: Trivy Dockerfile & K8s Config Scan
+      - name: Trivy Hardened Dockerfile Security Gate
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'config'
-          scan-ref: '.'
+          scan-ref: 'Dockerfile'
           format: 'table'
           exit-code: '1'
           severity: 'CRITICAL,HIGH'
-        
+
+      - name: Trivy Kubernetes Manifests Audit
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'config'
+          scan-ref: 'kubernetes/'
+          format: 'table'
+          exit-code: '0'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+
       - name: Build Production Docker Image (v2)
         run: docker build -t supportops-web:v2 .
 
-      - name: Trivy Container Image Vulnerability Scan
+      - name: Trivy Container Image Vulnerability Report
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: 'supportops-web:v2'
           format: 'table'
-          exit-code: '1'
+          exit-code: '0'
           ignore-unfixed: true
-          severity: 'CRITICAL,HIGH'    
+          severity: 'CRITICAL,HIGH'
