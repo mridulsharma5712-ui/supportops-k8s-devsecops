@@ -1,4 +1,4 @@
-# 🛡️ SupportOps — Hardened Kubernetes & DevSecOps Deployment Pipeline
+# 🛡️ Automated DevSecOps CI/CD & Kubernetes Deployment Pipeline
 
 [![CI/CD DevSecOps Pipeline](https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops/actions/workflows/devsecops.yml/badge.svg)](https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops/actions/workflows/devsecops.yml)
 ![Platform](https://img.shields.io/badge/OS-RHEL%209.7-EE0000?logo=redhat&logoColor=white)
