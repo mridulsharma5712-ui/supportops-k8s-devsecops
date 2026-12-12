@@ -193,10 +193,10 @@ minikube service supportops-service -n supportops-prod
 ### 7. Zero-Downtime Kubernetes Rolling Update (`v1.0.0` → `v2.0.0`)
 ![Kubernetes Rolling Update](screenshots/07-k8s-rolling-update.png)
 
-### 8. Fault Isolation & Failure Simulation (`ErrImageNeverPull`)
+### 8. Fault Isolation & Failure Simulation
 ![Fault Isolation Simulation](screenshots/08a-k8s-errimageneverpull.png)
 
-### 9. Instant Rollback & Service Recovery (`kubectl rollout undo`)
+### 9. Instant Rollback & Service Recovery
 ![Instant Rollback Recovery](screenshots/08b-k8s-rollback-recovery.png)
 
 ### 10. Automated GitHub Actions DevSecOps CI/CD Pipeline
