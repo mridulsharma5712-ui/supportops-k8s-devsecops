@@ -147,10 +147,10 @@ supportops-k8s-devsecops/
 └── README.md                    # Project architecture, security audit & deployment guide
 ```
 
-🚀 Quick Start (Local Minikube Deployment)
-Bash
+## 🚀 Quick Start (Local Minikube Deployment)
+
 **1. Clone the repository**
-* `git clone [https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops.git](https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops.git)`
+* `git clone https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops.git`
 * `cd supportops-k8s-devsecops`
 
 **2. Point local Docker CLI to Minikube's container daemon**
