@@ -149,26 +149,26 @@ supportops-k8s-devsecops/
 
 🚀 Quick Start (Local Minikube Deployment)
 Bash
-# 1. Clone the repository
-git clone [https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops.git](https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops.git)
-cd supportops-k8s-devsecops
+**1. Clone the repository**
+* `git clone [https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops.git](https://github.com/mridulsharma5712-ui/supportops-k8s-devsecops.git)`
+* `cd supportops-k8s-devsecops`
 
-# 2. Point local Docker CLI to Minikube's container daemon
-eval $(minikube docker-env)
+**2. Point local Docker CLI to Minikube's container daemon**
+* `eval $(minikube docker-env)`
 
-# 3. Build the hardened v2.0.0 container image
-docker build -t supportops-web:v2.0.0 .
+**3. Build the hardened v2.0.0 container image**
+* `docker build -t supportops-web:v2 .`
 
-# 4. Run local Trivy security verification
-trivy config .
-trivy image --severity HIGH,CRITICAL supportops-web:v2.0.0
+**4. Run local Trivy security verification**
+* `trivy config .`
+* `trivy image --severity HIGH,CRITICAL supportops-web:v2`
 
-# 5. Deploy all manifests to Kubernetes (supportops-prod namespace)
-kubectl apply -f kubernetes/
-kubectl rollout status deployment/supportops-deployment -n supportops-prod
+**5. Deploy all manifests to Kubernetes (`supportops-prod` namespace)**
+* `kubectl apply -f kubernetes/`
+* `kubectl rollout status deployment/supportops-deployment -n supportops-prod`
 
-# 6. Access the live SupportOps dashboard
-minikube service supportops-service -n supportops-prod
+**6. Access the live SupportOps dashboard**
+* `minikube service supportops-service -n supportops-prod`
 
 ## 📸 Visual Proof & Verification Gallery
 
