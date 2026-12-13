@@ -90,38 +90,37 @@ Before promoting `v1.0.0` to production, Trivy configuration and image scans wer
 | :--- | :--- | :--- | :--- |
 | **`DS-0002`** | 🔴 **HIGH** | Container process ran as `root`, risking privilege escalation on container breakout | Created system user/group `appuser` (`adduser -S`) and switched execution via `USER appuser` after setting ownership on `/var/cache/nginx`, `/var/log/nginx`, and `/run/nginx.pid` |
 | **`DS-0026`** | 🟡 **LOW** | Missing `HEALTHCHECK` instruction in `Dockerfile`, preventing Docker/orchestrators from detecting hung Nginx workers | Added `HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -q --spider http://localhost:80/ \|\| exit 1` |
+| **`KSV-0001`** | 🟠 **MEDIUM** | Container in `deployment.yaml` allowed privilege escalation (`allowPrivilegeEscalation` not restricted) | Hardened pod/container `securityContext` with `allowPrivilegeEscalation: false` and non-root execution constraints |
 | **Manifest Hardening** | 🔵 **INFO** | Unbounded namespace resource consumption & inline config | Enforced `ResourceQuota`, externalized `ConfigMap` & `Secret`, and zero-downtime `RollingUpdate` constraints |
 
 ---
 
-☸️ Kubernetes Architecture, Rollout & Rollback Validation
-All cluster operations were executed inside an isolated namespace (supportops-prod) using six declarative manifests in kubernetes/:
+## ☸️ Kubernetes Architecture, Rollout & Rollback Validation
 
-namespace.yaml & resourcequota.yaml: Isolates workloads inside supportops-prod and enforces hard CPU/Memory/Pod quotas to prevent noisy-neighbor resource exhaustion.
+All cluster operations were executed inside an isolated namespace (`supportops-prod`) using six declarative manifests in `kubernetes/`:
 
-configmap.yaml & secret.yaml: Decouples environment configuration and sensitive credentials from the container image.
+- **`namespace.yaml` & `resourcequota.yaml`:** Isolates workloads inside `supportops-prod` and enforces hard CPU/Memory/Pod quotas to prevent noisy-neighbor resource exhaustion.
+- **`configmap.yaml` & `secret.yaml`:** Decouples environment configuration and sensitive credentials from the container image.
+- **`deployment.yaml` & `service.yaml`:** Manages multi-replica pods with self-healing reconciliation, `RollingUpdate` strategy, and external NodePort access.
 
-deployment.yaml & service.yaml: Manages multi-replica pods with self-healing reconciliation, RollingUpdate strategy, and external NodePort access.
+**Validated Operational Scenarios:**
 
-Validated Operational Scenarios:
+- **Self-Healing & Horizontal Scaling:** Manually deleted running pods (`kubectl delete pod`) to verify ReplicaSet controller immediately spawned replacement pods, and scaled replicas dynamically under simulated internal HTTP load.
+- **Zero-Downtime Rolling Update (`v1.0.0` → `v2.0.0`):** Executed `kubectl set image` and verified uninterrupted HTTP `200 OK` responses while transitioning from Dark Navy (`v1.0.0`) to Deep Teal (`v2.0.0`).
+- **Fault Injection & Instant Rollback (`v3-broken` → `v2.0.0`):** Deployed a broken image tag (`ErrImageNeverPull`) to confirm Kubernetes isolated faulty pods without terminating healthy `v2.0.0` replicas, then ran `kubectl rollout undo` to restore clean `v2.0.0` state.
 
-Self-Healing & Horizontal Scaling: Manually deleted running pods (kubectl delete pod) to verify ReplicaSet controller immediately spawned replacement pods.
+---
 
-Zero-Downtime Rolling Update (v1.0.0 → v2.0.0): Executed kubectl set image and verified uninterrupted HTTP 200 OK responses while transitioning from Dark Navy (v1.0.0) to Deep Teal (v2.0.0).
+## ⚙️ Automated GitHub Actions CI/CD Pipeline
 
-Fault Injection & Instant Rollback (v3-broken → v2.0.0): Deployed a broken image tag (ErrImageNeverPull) to confirm Kubernetes isolated faulty pods without terminating healthy v2.0.0 replicas, then ran kubectl rollout undo to restore clean v2.0.0 state.
+Every `git push` and `pull_request` to `main` triggers `.github/workflows/devsecops.yml`, enforcing automated shift-left security:
 
+1. **Checkout Source Code:** Clones the repository commit onto an `ubuntu-latest` runner.
+2. **Trivy IaC & Dockerfile Scan:** Scans `Dockerfile` and `kubernetes/` manifests (`scan-type: 'config'`), failing the build if any `HIGH` or `CRITICAL` misconfiguration exists.
+3. **Hardened Container Build:** Builds the `supportops-web:ci` Docker image using Docker Buildx.
+4. **Trivy Container Image Vulnerability Scan:** Scans OS packages and layers inside the built image (`severity: 'HIGH,CRITICAL'`, `exit-code: '1'`), blocking vulnerable images from passing CI.
 
-⚙️ Automated GitHub Actions CI/CD Pipeline
-Every git push and pull_request to main triggers .github/workflows/devsecops.yml, enforcing automated shift-left security:
-
-Checkout Source Code: Clones the repository commit onto an ubuntu-latest runner.
-
-Trivy IaC & Dockerfile Scan: Scans Dockerfile and kubernetes/ manifests (scan-type: 'config'), failing the build if any HIGH or CRITICAL misconfiguration exists.
-
-Hardened Container Build: Builds the supportops-web:ci Docker image using Docker Buildx.
-
-Trivy Container Image Vulnerability Scan: Scans OS packages and layers inside the built image (severity: 'HIGH,CRITICAL', exit-code: '1'), blocking vulnerable images from passing CI.
+---
 
 
 ## 📁 Repository Structure
@@ -202,9 +201,10 @@ supportops-k8s-devsecops/
 ### 10. Automated GitHub Actions DevSecOps CI/CD Pipeline
 ![GitHub Actions CI/CD](screenshots/09-github-actions-ci.png)
 
-👤 Author
-Mridul Sharma
+---
 
-Final-Year MCA Student | Aspiring DevOps & Cloud Infrastructure Engineer
+## 👤 Author
 
-GitHub: @mridulsharma5712-ui
+**Mridul Sharma**  
+Final-Year MCA Student | Aspiring DevOps & Cloud Infrastructure Engineer  
+GitHub: [@mridulsharma5712-ui](https://github.com/mridulsharma5712-ui)
