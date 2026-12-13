@@ -90,7 +90,6 @@ Before promoting `v1.0.0` to production, Trivy configuration and image scans wer
 | :--- | :--- | :--- | :--- |
 | **`DS-0002`** | 🔴 **HIGH** | Container process ran as `root`, risking privilege escalation on container breakout | Created system user/group `appuser` (`adduser -S`) and switched execution via `USER appuser` after setting ownership on `/var/cache/nginx`, `/var/log/nginx`, and `/run/nginx.pid` |
 | **`DS-0026`** | 🟡 **LOW** | Missing `HEALTHCHECK` instruction in `Dockerfile`, preventing Docker/orchestrators from detecting hung Nginx workers | Added `HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -q --spider http://localhost:80/ \|\| exit 1` |
-| **`KSV-0001`** | 🟠 **MEDIUM** | Container in `deployment.yaml` allowed privilege escalation (`allowPrivilegeEscalation` not restricted) | Hardened pod/container `securityContext` with `allowPrivilegeEscalation: false` and non-root execution constraints |
 | **Manifest Hardening** | 🔵 **INFO** | Unbounded namespace resource consumption & inline config | Enforced `ResourceQuota`, externalized `ConfigMap` & `Secret`, and zero-downtime `RollingUpdate` constraints |
 
 ---
